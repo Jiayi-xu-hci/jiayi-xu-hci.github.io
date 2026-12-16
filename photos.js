@@ -3,6 +3,18 @@
   'use strict';
   var CONFS = [
     {
+      id: 'siggraph-asia-2026',
+      name: 'SIGGRAPH Asia 2026',
+      place: 'Kuala Lumpur, Malaysia',
+      dates: 'Dec 1–4, 2026',
+      blurb: 'MoHeat Evo, shown in the Emerging Technologies exhibition.',
+      photos: [
+        { src: 'assets/photos/siggraphasia2026-booth.jpg', alt: 'The MoHeat Evo demo table with a monitor showing a virtual fan meeting and a laptop', caption: 'The MoHeat Evo demo table.' },
+        { src: 'assets/photos/siggraphasia2026-demo.jpg', alt: 'An exhibitor helping a visitor who is wearing the MoHeat Evo headphones at the demo', caption: 'A visitor trying MoHeat Evo.' },
+        { src: 'assets/photos/siggraphasia2026-exhibitors.jpg', alt: 'Two exhibitors at the booth, one holding the headphone device', caption: 'At the Emerging Technologies booth.' }
+      ]
+    },
+    {
       id: 'asiahaptics-2026',
       name: 'AsiaHaptics 2026',
       place: 'Incheon, Korea',
