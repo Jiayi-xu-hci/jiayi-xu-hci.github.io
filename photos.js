@@ -7,12 +7,18 @@
       name: 'AsiaHaptics 2026',
       place: 'Incheon, Korea',
       dates: 'Nov 17–20, 2026',
-      blurb: 'Two demos: ThermoTune and NailShear, which received the Outstanding Demo in Technology & Application award.',
+      blurb: 'Two demos, ThermoTune and NailShear (Outstanding Demo in Technology & Application award), plus a Spotlight talk and a workshop.',
       photos: [
         { src: 'assets/photos/asiahaptics2026-nailshear-award.jpg', alt: 'NailShear team receiving the Outstanding Demo in Technology & Application award on stage', caption: 'NailShear receives the Outstanding Demo in Technology & Application award.' },
         { src: 'assets/photos/asiahaptics2026-thermotune-1.jpg', alt: 'A visitor trying the ThermoTune demo wearing headphones', caption: 'ThermoTune hands-on demo.' },
         { src: 'assets/photos/asiahaptics2026-thermotune-2.jpg', alt: 'Presenters and a visitor at the ThermoTune demo booth', caption: 'ThermoTune demo booth.' },
-        { src: 'assets/photos/asiahaptics2026-thermotune-3.jpg', alt: 'Visitors talking at the ThermoTune demo table', caption: 'ThermoTune demo discussion.' }
+        { src: 'assets/photos/asiahaptics2026-thermotune-3.jpg', alt: 'Visitors talking at the ThermoTune demo table', caption: 'ThermoTune demo discussion.' },
+        { src: 'assets/photos/asiahaptics2026-group-1.jpg', alt: 'Group photo of AsiaHaptics 2026 attendees in front of the conference screen', caption: 'AsiaHaptics 2026 group photo.' },
+        { src: 'assets/photos/asiahaptics2026-group-2.jpg', alt: 'Group photo of AsiaHaptics 2026 attendees giving thumbs-up', caption: 'AsiaHaptics 2026 group photo, thumbs up.' },
+        { src: 'assets/photos/asiahaptics2026-workshop.jpg', alt: 'Audience at an AsiaHaptics 2026 workshop session', caption: 'Workshop session.' },
+        { src: 'assets/photos/asiahaptics2026-spotlight-1.jpg', alt: 'Audience at the AsiaHaptics 2026 Spotlight Talks', caption: 'Spotlight Talks.' },
+        { src: 'assets/photos/asiahaptics2026-spotlight-2.jpg', alt: 'Full room during the AsiaHaptics 2026 Spotlight Talks', caption: 'Spotlight Talks, full room.' },
+        { src: 'assets/photos/asiahaptics2026-spotlight-3.jpg', alt: 'Presenter giving a Spotlight Talk from the Inami and Monnai Lab, RCAST', caption: 'Spotlight Talk presentation.' }
       ]
     }
   ];
