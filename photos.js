@@ -32,6 +32,61 @@
         { src: 'assets/photos/asiahaptics2026-spotlight-2.jpg', alt: 'Full room during the AsiaHaptics 2026 Spotlight Talks', caption: 'Spotlight Talks, full room.' },
         { src: 'assets/photos/asiahaptics2026-spotlight-3.jpg', alt: 'Presenter giving a Spotlight Talk from the Inami and Monnai Lab, RCAST', caption: 'Spotlight Talk presentation.' }
       ]
+    },
+    {
+      id: 'eurohaptics-2026',
+      name: 'EuroHaptics 2026',
+      place: 'Siena, Italy',
+      dates: 'Jul 6–9, 2026',
+      blurb: 'Talk on full-body heat perception in VR through spatially congruent facial thermal remapping.',
+      photos: [
+        { src: 'assets/photos/eurohaptics2026-talk-slide.jpg', alt: 'Title slide of the talk Achieving Full-Body Heat Perception in VR through Spatially Congruent Facial Thermal Remapping, shown in a lecture hall', caption: 'Talk: Achieving Full-Body Heat Perception in VR through Spatially Congruent Facial Thermal Remapping.' },
+        { src: 'assets/photos/eurohaptics2026-session.jpg', alt: 'Speaker with a microphone and session chairs in front of the audience in the lecture hall', caption: 'Talk session.' },
+        { src: 'assets/photos/eurohaptics2026-badge.jpg', alt: 'EuroHaptics 2026 conference badge held above the theatre seating', caption: 'EuroHaptics 2026 badge.' },
+        { src: 'assets/photos/eurohaptics2026-theatre.jpg', alt: 'Audience seated in the historic theatre during a session', caption: 'A session in the historic theatre.' },
+        { src: 'assets/photos/eurohaptics2026-box.jpg', alt: 'View of the theatre balconies from a box', caption: 'View from a theatre box.' }
+      ]
+    },
+    {
+      id: 'ieee-vr-2026',
+      name: 'IEEE VR 2026',
+      place: 'Daegu, Korea',
+      dates: 'Mar 21–25, 2026',
+      blurb: 'Presenting work on thermal feedback for immersive VR.',
+      photos: [
+        { src: 'assets/photos/ieeevr2026-talk.jpg', alt: 'A presenter at the lectern in front of a large screen showing the slide Background and Motivation: thermal feedback is vital for creating truly immersive VR', caption: 'Talk: thermal feedback for immersive VR.' },
+        { src: 'assets/photos/ieeevr2026-sign-portrait.jpg', alt: 'A conference attendee standing behind the IEEE VR 2026 Daegu, Korea sign', caption: 'At the IEEE VR 2026 sign.' },
+        { src: 'assets/photos/ieeevr2026-sign-pair.jpg', alt: 'Two attendees posing behind the IEEE VR 2026 Daegu, Korea sign', caption: 'IEEE VR 2026, Daegu, Korea.' },
+        { src: 'assets/photos/ieeevr2026-sign-wave.jpg', alt: 'Two attendees, one waving, behind the IEEE VR 2026 Daegu, Korea sign', caption: 'IEEE VR 2026, Daegu, Korea.' }
+      ]
+    },
+    {
+      id: 'ces-2026',
+      name: 'CES 2026',
+      place: 'Las Vegas, USA',
+      dates: 'Jan 6–9, 2026',
+      blurb: 'MoHeat Evo at the UTokyo Innovation Lab booth, brought to CES by Suntory.',
+      photos: [
+        { src: 'assets/photos/ces2026-group.jpg', alt: 'Eight team members posing at the MoHeat Evo booth in the Japan Tech area', caption: 'The MoHeat Evo team at the UTokyo Innovation Lab booth.' },
+        { src: 'assets/photos/ces2026-visitor.jpg', alt: 'A visitor holding the MoHeat Evo headphones on his head while a team member explains', caption: 'A visitor trying the MoHeat Evo headphones.' },
+        { src: 'assets/photos/ces2026-headphones.jpg', alt: 'The MoHeat Evo headphones on a stand next to a caution sign about ethanol contact', caption: 'MoHeat Evo headphones: LED warming and ethanol mist cooling.' },
+        { src: 'assets/photos/ces2026-booth-demo.jpg', alt: 'A visitor wearing the headphones and watching an avatar scene on the booth screen', caption: 'Trying MoHeat Evo at the booth.' },
+        { src: 'assets/photos/ces2026-talk.jpg', alt: 'A presenter with a microphone in front of a slide showing the thermal headphone', caption: 'Presentation at the booth: LED warming and ethanol cooling.' },
+        { src: 'assets/photos/ces2026-entrance.jpg', alt: 'The CES sign outside the Las Vegas Convention Center', caption: 'CES 2026, Las Vegas Convention Center.' }
+      ]
+    },
+    {
+      id: 'siggraph-asia-2025',
+      name: 'SIGGRAPH Asia 2025',
+      place: 'Hong Kong',
+      dates: 'Dec 15–18, 2025',
+      blurb: 'Feel What You See, a sensory interface linking visual heat cues and instant thermal feedback, in Emerging Technologies.',
+      photos: [
+        { src: 'assets/photos/siggraphasia2025-demo-setup.jpg', alt: 'Demo setup with a tablet showing the Feel What You See title and a laptop showing a thermal feedback curve', caption: 'Feel What You See demo setup.' },
+        { src: 'assets/photos/siggraphasia2025-demo-visitor.jpg', alt: 'Two exhibitors demonstrating the thermal feedback demo on tablets and laptops', caption: 'Demonstrating Feel What You See.' },
+        { src: 'assets/photos/siggraphasia2025-device.jpg', alt: 'A tablet playing a fire video next to the thermal feedback device', caption: 'The thermal feedback device with a fire video.' },
+        { src: 'assets/photos/siggraphasia2025-et-hall.jpg', alt: 'Emerging Technologies area with signage at SIGGRAPH Asia 2025 Hong Kong', caption: 'Emerging Technologies area, SIGGRAPH Asia 2025 Hong Kong.' }
+      ]
     }
   ];
 
