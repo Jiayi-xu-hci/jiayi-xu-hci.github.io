@@ -142,16 +142,52 @@ button:focus-visible,a:focus-visible{outline:3px solid #5085d2;outline-offset:4p
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
 /* Conferences */
-.conf-note{margin:8px 0 18px;color:var(--muted);font-size:15px}
-.conf-track{list-style:none;margin:0 -4px;padding:4px 4px 14px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;outline-offset:2px}
-.conf-track li{flex:0 0 min(340px,80%);scroll-snap-align:start}
-.conf-card{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;border-radius:18px;overflow:hidden;position:relative;aspect-ratio:4/3;border:1px solid var(--glass-line);box-shadow:var(--glass-shadow);background:var(--surface)}
-.conf-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#conferences .conf-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;margin-bottom:clamp(16px,3.2svh,32px)}
+#conferences .conf-heading h2{margin:0}
+.conf-heading p{font-size:15px;color:var(--muted);margin:0}
+.conf-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(150px,min(25vw,calc((100svh - var(--head) - 2 * var(--pad) - 118px)/2)),316px);gap:clamp(12px,1.35vw,20px);padding:0;list-style:none;margin:0}
+.conf-track li{min-width:0;min-height:0}
+.conf-card{display:block;position:relative;overflow:hidden;width:100%;height:100%;padding:0;border:0;border-radius:16px;cursor:pointer;background:#172332;color:white;box-shadow:var(--glass-shadow);text-align:left}
 .conf-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease}
-.conf-card:hover img{transform:scale(1.04)}
-.conf-card-text{position:absolute;inset:auto 0 0 0;padding:34px 16px 14px;display:flex;flex-direction:column;gap:2px;color:#fff;background:linear-gradient(to top,rgb(8 14 30 / .82),rgb(8 14 30 / 0));font-size:13.5px}
-.conf-card-text b{font-size:17px;font-weight:600}
-.conf-card-text em{font-style:normal;opacity:.8;font-size:12.5px}
+.conf-card-text{position:absolute;inset:auto 0 0;padding:clamp(44px,7svh,70px) 19px 16px;display:grid;gap:4px;color:white;background:linear-gradient(to top,rgba(6,13,24,.88),rgba(6,13,24,.52) 45%,transparent);line-height:1.25}
+.conf-card-text b{font-size:clamp(18px,1.6vw,22px);font-weight:620;letter-spacing:-.02em}
+.conf-location{font-size:14px;color:#f0f2f7}
+.conf-mobile-year{display:none}
+.conf-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.conf-card:hover img{transform:scale(1.04)}}
+@media(max-width:900px) and (orientation:portrait),(max-width:640px){
+ .conf-track{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:clamp(116px,min(52vw,calc((100svh - var(--head) - 2 * var(--pad) - 120px)/3)),320px);gap:12px}
+ .conf-card-text{padding:48px 13px 12px;gap:3px}
+ .conf-card-text b{font-size:17px}
+ .conf-location{font-size:13px}
+}
+@media(max-width:580px){
+ #conferences .conf-heading{gap:4px;margin-bottom:14px}
+ .conf-heading p{width:100%;font-size:13px}
+ .conf-card{border-radius:12px}
+ .conf-year,.conf-amount{display:none}
+ .conf-mobile-year{display:inline}
+ .conf-card-text{padding:40px 10px 10px;gap:3px}
+ .conf-card-text b{font-size:clamp(14px,3.8vw,17px)}
+ .conf-location{font-size:clamp(11px,3vw,13px)}
+ .conf-track{gap:10px;grid-auto-rows:clamp(112px,min(56vw,calc((100svh - var(--head) - 2 * var(--pad) - 96px)/3)),280px)}
+}
+@media(min-width:641px) and (max-width:900px) and (orientation:landscape){
+ .conf-card-text{padding:40px 10px 10px}
+ .conf-card-text b{font-size:15px}
+ .conf-location{font-size:12px}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:520px){
+ #conferences.screen{padding-block:10px}
+ #conferences .conf-heading{margin-bottom:10px}
+ #conferences .conf-heading h2{font-size:23px}
+ .conf-heading p{width:auto;font-size:13px}
+ .conf-track{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:calc((100svh - var(--head) - 72px)/2);gap:8px}
+ .conf-card{border-radius:10px}
+ .conf-card-text{padding:32px 10px 7px;gap:2px}
+ .conf-card-text b{font-size:14px}
+ .conf-location{font-size:12px}
+}
 .conf-dialog{width:min(980px,94vw);max-height:92vh;padding:18px 20px 16px;border:1px solid var(--glass-line);border-radius:20px;background:var(--bg,#fff);color:var(--ink);box-shadow:0 30px 80px -30px rgb(0 0 0 / .6)}
 .conf-dialog::backdrop{background:rgb(8 14 30 / .62);backdrop-filter:blur(4px)}
 .conf-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
@@ -182,7 +218,7 @@ section[id]{scroll-margin:0}
 .screen{min-height:calc(100svh - var(--head));display:flex;flex-direction:column;justify-content:center;padding:var(--pad) 0;scroll-snap-align:start;position:relative}
 .screen:not(:first-of-type)::before{content:"";position:absolute;inset:0 0 auto;height:1px;background:var(--line)}
 .screen>*{flex:none;min-width:0}
-.screen:not(#projects,#research,#vision){width:min(100%,1040px);margin-inline:auto}
+.screen:not(#projects,#research,#vision,#conferences){width:min(100%,1040px);margin-inline:auto}
 button{font:inherit;color:inherit;cursor:pointer}
 #menu{display:none}
 .nav{height:calc(var(--head) - 4px)}
@@ -272,7 +308,6 @@ h1 span{font-weight:500;font-size:.65em;letter-spacing:.06em;color:var(--muted);
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;border-block:1px solid var(--line);padding:30px 0}
 .contact-grid p{font-size:17px}
 .footer{padding:36px 0 0}
-.conf-note{margin-top:0}
 @media(max-width:995px){
  #menu{display:block;border:0;background:transparent;color:var(--link);padding:8px 2px 8px 16px}
  #menu::after{content:' ☰';margin-left:6px}

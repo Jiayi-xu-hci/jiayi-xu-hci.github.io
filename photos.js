@@ -4,6 +4,7 @@
   var CONFS = [
     {
       id: 'siggraph-asia-2026',
+      cover: 1,
       name: 'SIGGRAPH Asia 2026',
       place: 'Kuala Lumpur, Malaysia',
       dates: 'Dec 1–4, 2026',
@@ -35,6 +36,7 @@
     },
     {
       id: 'eurohaptics-2026',
+      cover: 3,
       name: 'EuroHaptics 2026',
       place: 'Siena, Italy',
       dates: 'Jul 6–9, 2026',
@@ -49,6 +51,7 @@
     },
     {
       id: 'ieee-vr-2026',
+      cover: 3,
       name: 'IEEE VR 2026',
       place: 'Daegu, Korea',
       dates: 'Mar 21–25, 2026',
@@ -62,6 +65,7 @@
     },
     {
       id: 'ces-2026',
+      cover: 5,
       name: 'CES 2026',
       place: 'Las Vegas, USA',
       dates: 'Jan 6–9, 2026',
@@ -77,6 +81,7 @@
     },
     {
       id: 'siggraph-asia-2025',
+      cover: 1,
       name: 'SIGGRAPH Asia 2025',
       place: 'Hong Kong',
       dates: 'Dec 15–18, 2025',
@@ -105,7 +110,11 @@
   var title = $('.conf-title'), meta = $('.conf-meta'), count = $('.conf-count');
   var cur = null, idx = 0, opener = null;
 
+  var total = CONFS.reduce(function (n, c) { return n + c.photos.length; }, 0);
+  document.getElementById('conf-total').textContent = CONFS.length + ' albums · ' + total + ' photos';
   CONFS.forEach(function (c) {
+    // Lead with the cover, then preserve the order of the other photographs.
+    if (c.cover) c.photos.unshift(c.photos.splice(c.cover, 1)[0]);
     var li = el('li');
     var b = el('button', 'conf-card');
     b.type = 'button';
@@ -113,9 +122,15 @@
     var img = el('img');
     img.src = c.photos[0].src; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
     var txt = el('span', 'conf-card-text');
-    txt.appendChild(el('b', '', c.name));
-    txt.appendChild(el('span', '', c.place + ' · ' + c.dates));
-    txt.appendChild(el('em', '', c.photos.length + ' photos'));
+    var name = c.name.replace(/ (20[0-9]{2})$/, '');
+    var year = c.name.slice(name.length);
+    var albumTitle = el('b', '', name);
+    albumTitle.appendChild(el('span', 'conf-year', year));
+    txt.appendChild(albumTitle);
+    var location = el('span', 'conf-location', c.place.split(',')[0]);
+    location.appendChild(el('span', 'conf-mobile-year', ' ·' + year));
+    location.appendChild(el('span', 'conf-amount', ' · ' + c.photos.length + ' photos'));
+    txt.appendChild(location);
     b.appendChild(img); b.appendChild(txt);
     b.addEventListener('click', function () { open(c, 0, b); });
     li.appendChild(b); track.appendChild(li);
@@ -129,6 +144,9 @@
     count.textContent = (idx + 1) + ' / ' + cur.photos.length;
     Array.prototype.forEach.call(thumbs.children, function (t, k) {
       t.setAttribute('aria-current', k === idx ? 'true' : 'false');
+      if (k === idx) {
+        thumbs.scrollLeft += t.getBoundingClientRect().left - thumbs.getBoundingClientRect().left - (thumbs.clientWidth - t.offsetWidth) / 2;
+      }
     });
   }
 
@@ -145,8 +163,8 @@
       t.addEventListener('click', function () { show(k); });
       thumbs.appendChild(t);
     });
-    show(i);
     dlg.showModal();
+    show(i);
   }
 
   $('.conf-prev').addEventListener('click', function () { show(idx - 1); });
