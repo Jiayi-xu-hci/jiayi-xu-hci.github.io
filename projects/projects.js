@@ -19,7 +19,7 @@ const PROJECTS = [
     "summary": "Thermal headphones let you feel the direction and texture of spatial audio.",
     "detail": [
       "Independent warm and cool feedback around each ear adds a physical dimension to spatial audio—from a nearby whisper to a passing cold breeze.",
-      "Joint research with Suntory; exhibited at CES 2026 and featured on NHK WORLD."
+      "I developed the hardware, firmware, software and content for MoHeat Evo and ran the user studies. The project later received support through joint research between the University of Tokyo and Suntory. I demonstrated it at CES 2026, and NHK WORLD featured it."
     ],
     "id": "moheat-evo",
     "patent": {"short": "2 patents filed", "full": "2 patents filed: JP applications 2025-181183 and 2025-062761"},
@@ -149,7 +149,7 @@ const PROJECTS = [
     "image": "../assets/projects/adaptivefly.jpg",
     "venue": "Augmented Humans 2026 · SIGGRAPH Asia 2026 E-Tech",
     "title": "AdaptiveFly",
-    "summary": "Adaptive body-based controls make 3D flight and drone navigation feel more natural.",
+    "summary": "In this collaboration, we studied how people can steer in 3D by leaning.",
     "detail": [
       "Leaning and head motion steer through 3D space. The system adapts steering to speed, allowing free looking during slow exploration and tighter control during fast flight.",
       "Evaluated in VR, with a proof-of-concept extension to physical drone control."

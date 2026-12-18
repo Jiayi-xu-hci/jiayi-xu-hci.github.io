@@ -57,7 +57,7 @@ class MediaCheck(HTMLParser):
     def handle_starttag(self, tag, attrs):
         for key, value in attrs:
             if key in {'src', 'poster', 'data-full'} and value and not value.startswith(('https:', 'data:')):
-                if value.split('?')[0] in {'script.js', 'styles.css'}:
+                if value.split('?')[0] in {'script.js', 'photos.js', 'styles.css'}:
                     continue
                 public_file(value, ROOT)
 home = (ROOT / 'index.html').read_text()

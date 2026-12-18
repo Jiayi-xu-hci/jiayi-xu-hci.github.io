@@ -5,7 +5,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_ROOT_FILES = {'index.html', 'styles.css', 'script.js', '.nojekyll'}
+PUBLIC_ROOT_FILES = {'index.html', 'styles.css', 'script.js', 'photos.js', '.nojekyll'}
 
 class PublicHandler(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):

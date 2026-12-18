@@ -60,6 +60,13 @@ setMode('year');
 const player = document.getElementById('player');
 const playerVideo = player.querySelector('video');
 const canHover = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
+if (canHover) {
+  document.querySelectorAll('.thread a').forEach((link) => {
+    const clip = link.querySelector('video');
+    link.addEventListener('mouseenter', () => clip.play().catch(() => {}));
+    link.addEventListener('mouseleave', () => clip.pause());
+  });
+}
 document.querySelectorAll('.project').forEach((card) => {
   const thumb = card.querySelector('.thumb');
   if (!thumb || card.dataset.locked === 'true') return;
