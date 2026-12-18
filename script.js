@@ -1,144 +1,252 @@
-// Publications: pick "By year" or "By type", then a tab shows one year (grouped by type) or one type (grouped by year).
-// The static HTML lists everything by year; this only re-groups the existing <li> nodes.
-const TYPES = { journal: 'Journal', conference: 'Conference', demo: 'Demo', domestic: 'Domestic (JP)', article: 'Article' };
-const TYPE_HEADINGS = { ...TYPES, domestic: 'Domestic conference (Japanese)' };
-const ORDER = Object.keys(TYPES);
-const MAJOR = ['journal', 'conference'];
-const MINOR_LABELS = { demo: 'demos', domestic: 'domestic talks', article: 'articles' };
-const list = document.getElementById('pubList');
-const tabs = document.getElementById('pubTabs');
-const pubs = [...list.querySelectorAll('.pub')];
-const byYear = (a, b) => b.dataset.year - a.dataset.year;
-const byType = (a, b) => ORDER.indexOf(a.dataset.type) - ORDER.indexOf(b.dataset.type);
-const groupBy = (items, key) => items.reduce((m, li) => m.set(key(li), [...(m.get(key(li)) || []), li]), new Map());
+'use strict';
+const one = (selector, scope = document) => scope.querySelector(selector);
+const all = (selector, scope = document) => Array.from(scope.querySelectorAll(selector));
+function button(text, fn) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = text;
+  b.addEventListener('click', fn);
+  return b;
+}
 
-let mode = 'year';
-const show = (tab) => {
-  tabs.querySelectorAll('button').forEach((b) => b.setAttribute('aria-selected', b.dataset.k === tab));
-  const sub = mode === 'year' ? 'type' : 'year';
-  const items = pubs.filter((li) => li.dataset[mode] === tab).sort(sub === 'type' ? byType : byYear);
-  const sections = [...groupBy(items, (li) => li.dataset[sub])].map(([k, group]) => {
-    const sec = document.createElement('section');
-    sec.className = 'group';
-    sec.dataset.k = k;
-    sec.innerHTML = `<h3>${sub === 'type' ? TYPE_HEADINGS[k] : k} <small>${group.length}</small></h3><ol></ol>`;
-    sec.querySelector('ol').append(...group);
-    return sec;
-  });
-  list.replaceChildren(...sections);
-  // In a year tab, lead with papers; demos, domestic talks and articles fold behind a button.
-  const minor = sections.filter((sec) => sub === 'type' && !MAJOR.includes(sec.dataset.k));
-  if (minor.length && minor.length < sections.length) {
-    const n = minor.reduce((sum, sec) => sum + sec.querySelectorAll('.pub').length, 0);
-    const more = document.createElement('button');
-    more.className = 'show-more';
-    const moreLabel = `Show ${n} more: ${minor.map((sec) => MINOR_LABELS[sec.dataset.k]).join(', ')}`;
-    more.textContent = moreLabel;
-    more.addEventListener('click', () => {
-      const open = minor[0].hidden;
-      minor.forEach((sec) => { sec.hidden = !open; });
-      more.textContent = open ? 'Show less' : moreLabel;
-      if (!open) list.scrollIntoView({block: 'nearest'});
+// All films stay on the homepage. Only the selected preview plays continuously.
+const projects = all('.project');
+const strip = one('.strip');
+const auto = matchMedia('(prefers-reduced-motion: no-preference)');
+const motion = one('.motion');
+const dialog = one('#player');
+const player = one('video', dialog);
+const bio = one('#bio-panel');
+let inView = true, paused = !auto.matches, current = 0;
+function updatePreview() {
+  const clip = one('video', projects[current]);
+  if (paused || !inView || document.hidden) all('.strip video').forEach(v => v.pause());
+  motion.hidden = false;
+  motion.textContent = paused ? 'Preview ▶' : 'Pause Ⅱ';
+  motion.title = paused ? 'Play preview' : 'Pause preview';
+  motion.setAttribute('aria-label', motion.title);
+  if (paused || !inView || document.hidden || dialog.open || bio.open) {
+    clip.pause();
+  } else {
+    clip.play().catch(() => {
+      if (clip === one('video', projects[current]) && inView && !dialog.open && !bio.open && !document.hidden) {
+        paused = true;
+        motion.title = 'Play preview';
+        motion.setAttribute('aria-label', motion.title);
+        motion.textContent = 'Preview ▶';
+      }
     });
-    minor.forEach((sec) => { sec.hidden = true; });
-    list.append(more);
   }
-};
-const setMode = (m) => {
-  mode = m;
-  document.querySelectorAll('.seg button').forEach((b) => b.classList.toggle('on', b.dataset.by === m));
-  const groups = groupBy([...pubs].sort(m === 'year' ? byYear : byType), (li) => li.dataset[m]);
-  tabs.innerHTML = [...groups].map(([k, g]) =>
-    `<button role="tab" data-k="${k}">${m === 'year' ? k : TYPES[k]} <small>${g.length}</small></button>`).join('');
-  show(groups.keys().next().value);  // newest year (2026) / Journal
-};
-document.querySelector('.seg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) setMode(b.dataset.by); });
-tabs.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
-setMode('year');
-
-// Projects gallery: a short muted clip (NAME-preview.mp4) while hovering (mouse only); click opens the full video with sound.
-const player = document.getElementById('player');
-const playerVideo = player.querySelector('video');
-const canHover = matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches;
-if (canHover) {
-  document.querySelectorAll('.thread a').forEach((link) => {
-    const clip = link.querySelector('video');
-    link.addEventListener('mouseenter', () => clip.play().catch(() => {}));
-    link.addEventListener('mouseleave', () => clip.pause());
+}
+function choose(i) {
+  current = i;
+  projects.forEach((card, k) => {
+    one('video', strip.children[k]).pause();
+    card.hidden = i !== k;
+    if (card.hidden) one('video', card).pause();
+    strip.children[k].setAttribute('aria-pressed', k === i);
+  });
+  updatePreview();
+}
+projects.forEach((card,i) => {
+  const preview = one('.thumb video', card);
+  const name = one('h3', card).textContent;
+  const item = button(name, () => choose(i));
+  const tile = preview.cloneNode(false);
+  tile.removeAttribute('data-full');
+  tile.setAttribute('aria-hidden', 'true');
+  tile.muted = true;
+  item.prepend(tile);
+  item.addEventListener('mouseenter', () => {
+    if (i !== current && auto.matches && !paused && matchMedia('(hover:hover)').matches) {
+      tile.play().catch(() => {});
+    }
+  });
+  item.addEventListener('mouseleave', () => tile.pause());
+  item.title = name;
+  strip.append(item);
+  one('.thumb',card).addEventListener('click', () => {
+    preview.pause();
+    player.src = preview.dataset.full;
+    player.poster = preview.poster;
+    one('.caption',dialog).textContent = name + ' · ' + one('.project-venue',card).textContent;
+    const details = one('.project-body', card).cloneNode(true);
+    one('h3',details).remove();
+    one('.project-venue',details).remove();
+    one('.project-body',dialog)?.remove();
+    dialog.append(details);
+    dialog.showModal();
+    player.play().catch(() => {});
+  });
+});
+choose(0);
+motion.addEventListener('click', () => { paused = !paused; updatePreview(); });
+auto.addEventListener('change', () => { paused = !auto.matches; updatePreview(); });
+new IntersectionObserver(([entry]) => {
+  inView = entry.isIntersecting;
+  updatePreview();
+}).observe(one('.stage'));
+document.addEventListener('visibilitychange',updatePreview);
+one('#bio-button').addEventListener('click',() => {bio.showModal(); updatePreview();});
+for (const modal of [dialog,bio]) {
+  one('.close',modal).addEventListener('click',() => modal.close());
+  modal.addEventListener('click',e => {
+    if(e.target !== modal) return;
+    const r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
+  modal.addEventListener('close',() => {
+    if(modal === dialog) {player.pause(); player.removeAttribute('src'); player.load();}
+    updatePreview();
   });
 }
-document.querySelectorAll('.project').forEach((card) => {
-  const thumb = card.querySelector('.thumb');
-  if (!thumb || card.dataset.locked === 'true') return;
-  const preview = thumb.querySelector('video');
-  if (!preview) return;
-  if (canHover) {
-    thumb.addEventListener('mouseenter', () => preview.play().catch(() => {}));
-    thumb.addEventListener('mouseleave', () => preview.pause());
-  }
-  thumb.addEventListener('click', () => {
-    preview.pause();
-    playerVideo.src = preview.dataset.full;
-    playerVideo.poster = preview.getAttribute('poster');
-    player.querySelector('.caption').textContent = `${card.querySelector('h3').textContent} · ${card.querySelector('.project-venue').textContent}`;
-    player.showModal();
-    playerVideo.play().catch(() => {});
+all('.thread a').forEach(link => {
+  const clip = one('video',link);
+  link.addEventListener('mouseenter', () => {
+    if (auto.matches && matchMedia('(hover:hover)').matches) clip.play().catch(()=>{});
   });
+  link.addEventListener('mouseleave', () => clip.pause());
 });
-player.querySelector('.close').addEventListener('click', () => player.close());
-player.addEventListener('click', (e) => { if (e.target === player) player.close(); });
-player.addEventListener('close', () => { playerVideo.pause(); playerVideo.removeAttribute('src'); playerVideo.load(); });
 
-// Nav: underline the section currently in view
-const navLinks = [...document.querySelectorAll('.nav-links a')];
-const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-  if (e.isIntersecting) navLinks.forEach((a) => a.classList.toggle('active', a.hash === `#${e.target.id}`));
-}), { rootMargin: '-45% 0px -50% 0px' });
-navLinks.forEach((a) => { const sec = document.querySelector(a.hash); if (sec) spy.observe(sec); });
+// Section links, including a native keyboard-accessible compact menu.
+const menu = one('#menu');
+const nav = one('#sections');
+function menuOpen(open) {
+  menu.setAttribute('aria-expanded',open);
+  nav.classList.toggle('opened',open);
+}
+menu.addEventListener('click', () => menuOpen(!nav.classList.contains('opened')));
+document.addEventListener('click',e => {if(e.target !== menu) menuOpen(false);});
+document.addEventListener('keydown',e => {
+  if(e.key === 'Escape' && nav.classList.contains('opened')) {menuOpen(false);menu.focus();}
+});
+const links = all('a',nav);
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(link => {
+      const active = link.hash === '#' + e.target.id;
+      link.classList.toggle('active',active);
+      if(active) link.setAttribute('aria-current','location');
+      else link.removeAttribute('aria-current');
+    });
+  });
+}, {rootMargin:'-42% 0px -46% 0px'});
+all('main > section').forEach(section => observer.observe(section));
 
-// Phones: long lists show their first items with a "Show all" button, the second bio paragraph folds,
-// and CV sections become an accordion. Desktop CSS ignores these classes, so nothing changes there.
-const toggle = (label, onClick) => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'm-toggle';
-  b.textContent = label;
-  b.addEventListener('click', () => { onClick(); b.remove(); });
-  return b;
-};
-// All screen sizes: lists with data-limit show their first items and a button that opens and closes the rest.
-document.querySelectorAll('[data-limit]').forEach((list) => {
-  const items = [...list.children];
-  const n = Number(list.dataset.limit);
-  if (items.length <= n) return;
-  items.slice(n).forEach((li) => li.classList.add('more'));
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'list-toggle';
-  const label = () => { const open = list.classList.contains('open'); b.textContent = open ? 'Show less' : `Show all ${items.length}`; b.setAttribute('aria-expanded', String(open)); };
-  b.addEventListener('click', () => { list.classList.toggle('open'); label(); if (!list.classList.contains('open')) list.scrollIntoView({block: 'nearest'}); });
-  label();
-  list.after(b);
-});
-document.querySelectorAll('[data-mobile-limit]').forEach((list) => {
-  const items = [...list.children];
-  const n = Number(list.dataset.mobileLimit);
-  if (items.length <= n) return;
-  items.slice(n).forEach((li) => li.classList.add('m-more'));
-  list.after(toggle(`Show all ${items.length}`, () => list.classList.add('m-open')));
-});
-document.querySelectorAll('[data-mobile-fold]').forEach((p) => {
-  p.after(toggle('Read more', () => p.classList.add('m-open')));
-});
-const phone = matchMedia('(max-width: 760px)').matches;
-document.querySelectorAll('.cv-part').forEach((part, i) => {
-  if (!phone) return;
-  const head = part.querySelector('h3');
-  head.setAttribute('role', 'button');
-  head.tabIndex = 0;
-  const set = (open) => { part.classList.toggle('m-closed', !open); head.setAttribute('aria-expanded', String(open)); };
-  set(i === 0);
-  const flip = () => set(part.classList.contains('m-closed'));
-  head.addEventListener('click', flip);
-  head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
-});
+// Measure whole rows. Nothing is cut at the bottom of a page. An unusually
+// tall single record may grow the section, so it remains readable with zoom.
+const refresh = [];
+function pager(section, initial) {
+  const container = one(section);
+  const bar = document.createElement('div');
+  bar.className = 'paging';
+  const label = document.createElement('span');
+  label.setAttribute('aria-live','polite');
+  const prev = button('← Previous', () => render(index-1));
+  const next = button('Next →', () => render(index+1));
+  bar.append(prev,label,next);
+  container.append(bar);
+  let pages=[], index=0, items=[];
+  function render(n) {
+    index = Math.max(0,Math.min(n,pages.length-1));
+    const visible = new Set(pages[index]);
+    items.forEach(item=>item.hidden=!visible.has(item));
+    prev.disabled = !index;
+    next.disabled = index >= pages.length-1;
+    bar.style.visibility = pages.length<=1 ? 'hidden':'visible';
+    const first = items.indexOf(pages[index][0])+1;
+    label.textContent = first + '–' + (first + visible.size - 1) + ' of ' + items.length;
+  }
+  function measure(rows) {
+    if (rows) {items = rows;index=0;}
+    if (!items.length) return;
+    const keep = rows ? null : pages[index]?.[0];
+    items.forEach(item=>item.hidden=false);
+    const style = getComputedStyle(container);
+    const inner = parseFloat(style.minHeight) - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    const heights = items.map(item=>item.getBoundingClientRect().height);
+    const other = [...container.children].filter(el=>!el.hidden && el.tagName!=='DIALOG').reduce((h,el) => {
+      const cs=getComputedStyle(el);
+      if(cs.display==='none') return h;
+      return h+el.getBoundingClientRect().height+parseFloat(cs.marginTop)+parseFloat(cs.marginBottom);
+    },0) - heights.reduce((a,b)=>a+b,0);
+    const room=inner-other-8;
+    pages=[[]];
+    let used=0;
+    heights.forEach((h,i)=>{
+      if (used && used+h > room) {pages.push([]);used=0;}
+      pages[pages.length-1].push(items[i]);
+      used+=h;
+    });
+    render(keep?pages.findIndex(page=>page.includes(keep)):0);
+  }
+  refresh.push(()=>measure());
+  if (initial) measure(initial);
+  return measure;
+}
+pager('#news',all('#news li'));
+pager('#media',all('#media li'));
+const cv = all('.cv-part');
+const pageCV = pager('#cv');
+const cvNav = one('.cv-nav');
+function chooseCV(index) {
+  cv.forEach((part,i)=>{
+    part.hidden = i!==index;
+    cvNav.children[i].setAttribute('aria-pressed',i===index);
+  });
+  pageCV(all('li',cv[index]));
+}
+cv.forEach((part,i)=>cvNav.append(button(one('h3',part).textContent,()=>chooseCV(i))));
+chooseCV(0);
+
+// Existing publication records, browsable by year or type. Patents remain separate.
+const types={journal:'Journal',conference:'Conference',demo:'Demo',domestic:'Domestic (JP)',article:'Article'};
+const pubs=all('#pubList .pub');
+const tabs=one('#pubTabs');
+const papers=one('#pubList');
+const patentList=one('#publications .rows');
+const pagePubs=pager('#publications');
+const records=document.createElement('ol');
+records.className='records';
+papers.replaceChildren(records);
+let mode='year';
+function filterPapers(key) {
+  all('button',tabs).forEach(b=>b.setAttribute('aria-selected',String(b.dataset.key===key)));
+  const chosen=pubs.filter(p=>p.dataset[mode]===key);
+  if(mode==='year') chosen.sort((a,b)=>Object.keys(types).indexOf(a.dataset.type)-Object.keys(types).indexOf(b.dataset.type));
+  else chosen.sort((a,b)=>b.dataset.year-a.dataset.year);
+  records.replaceChildren(...chosen);
+  pagePubs(chosen);
+}
+function groupPapers(nextMode) {
+  mode=nextMode;
+  const patents=mode==='patent';
+  all('.seg button').forEach(b=>{
+    b.classList.toggle('on',b.dataset.by===mode);
+    b.setAttribute('aria-pressed',String(b.dataset.by===mode));
+  });
+  one('.patents-heading').hidden=patentList.hidden=!patents;
+  one('.legend').hidden=tabs.hidden=papers.hidden=patents;
+  if(patents){pagePubs(all('li',patentList));return;}
+  const keys=mode==='year'?[...new Set(pubs.map(p=>p.dataset.year))].sort((a,b)=>b-a):Object.keys(types).filter(t=>pubs.some(p=>p.dataset.type===t));
+  tabs.replaceChildren(...keys.map(key=>{
+    const b=button(types[key]||key,()=>filterPapers(key));
+    b.setAttribute('role','tab');
+    b.dataset.key=key;
+    const count=document.createElement('small');
+    count.textContent=' '+pubs.filter(p=>p.dataset[mode]===key).length;
+    b.append(count);
+    return b;
+  }));
+  filterPapers(keys[0]);
+}
+all('.seg button').forEach(b=>b.addEventListener('click',()=>groupPapers(b.dataset.by)));
+groupPapers('year');
+let frame;
+function resize() {
+  cancelAnimationFrame(frame);
+  frame=requestAnimationFrame(()=>refresh.forEach(fn=>fn()));
+}
+window.addEventListener('resize',resize);
+document.fonts.ready.then(resize);
