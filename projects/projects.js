@@ -231,7 +231,7 @@ const PROJECTS = [
     "summary": "Thermal headphones translate musical emotion and your physiological responses into warmth and coolness.",
     "detail": [
       "Thermal headphones translate estimated musical emotion—or the listener’s measured heart rate and skin conductance—into changing warm and cool sensations.",
-      "Makes both musical expression and the listener’s physiological response available as bodily feedback."
+      "A master’s student I mentored was first author on our AsiaHaptics 2026 demonstration."
     ],
     "id": "thermotune",
     "year": 2026,
@@ -345,8 +345,8 @@ const PROJECTS = [
     "title": "Low-Residual Cold Feedback",
     "summary": "Alternating cold air and radiant heat sustains cold sensations with little net change in skin temperature.",
     "detail": [
-      "Rapidly alternating perceptible cooling and imperceptible warming produces persistent cold sensations while keeping skin temperature nearly constant.",
-      "Addresses residual heat, a key obstacle to repeated and sustained thermal feedback."
+      "We alternated cold air with brief pulses of radiant heat on the same patch of skin. The pulses helped keep skin temperature near its starting point.",
+      "In a study with 15 participants, more than 86% reported feeling only continuous cold when the cooling rate was 0.20–0.24 °C/s and cooling occupied 30–50% of each cycle."
     ],
     "id": "low-residual-cold",
     "patent": {"short": "Patent granted", "full": "Patent granted: JP Patent No. 7709781 (PCT/JP2022/021922; US application 18/564,538 pending)"},
