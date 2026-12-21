@@ -731,6 +731,33 @@ body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:cal
  #cv .cv-part h3{font-size:15px;padding:9px 0 6px}
  #cv .cv-list li{padding:6px 0}
 }
+
+#contact .reach{display:grid;grid-template-columns:minmax(0,1fr) 35%;align-items:center;gap:7%}
+#contact .portrait{width:100%;height:clamp(365px,62dvh,560px);object-fit:cover;object-position:70% 42%;border-radius:12px}
+#contact h2{margin:0 0 12px;line-height:1.1;font-size:clamp(38px,4vw,58px);letter-spacing:-.045em}
+#contact h2 span{font-size:.44em;letter-spacing:.06em;color:var(--muted);font-weight:500;white-space:nowrap}
+#contact .role{font-size:17px;color:var(--muted);margin:0 0 24px}
+#contact .email{display:inline-block;color:var(--link);font-size:clamp(19px,2.1vw,28px);font-weight:550;letter-spacing:-.025em;overflow-wrap:anywhere}
+#contact .affiliation{border-top:1px solid var(--line);margin-top:30px;padding-top:23px;line-height:1.6;font-size:16px;color:var(--muted)}
+#contact .affiliation a{font-weight:600;font-size:18px;color:var(--ink)}
+#contact .profiles{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:25px;font-size:15px;font-weight:550}
+#contact .footer{margin-top:clamp(22px,5dvh,58px);padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:740px){
+#contact .reach{display:block;position:relative}
+#contact .portrait{position:absolute;right:0;top:0;width:24%;height:clamp(95px,15dvh,133px);object-position:76% 40%}
+#contact .kicker,#contact h2,#contact .role{max-width:73%}
+#contact h2{font-size:clamp(28px,7vw,36px)}
+#contact .role{font-size:14px;margin-bottom:25px}
+#contact .email{font-size:clamp(16px,4.65vw,22px)}
+#contact .affiliation{margin-top:20px;padding-top:16px;font-size:15px}
+#contact .profiles{gap:11px 16px;font-size:14px;margin-top:18px}
+#contact .footer{font-size:12px}
+}
+#projects .identity{display:block;text-align:left}
+#contact .affiliation{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:15px}
+#contact .affiliation .sub{margin:0 0 5px;font-size:11px}
+#contact .affiliation a{font-size:16px}
+@media(max-width:680px){#contact .affiliation{grid-template-columns:1fr;gap:14px;line-height:1.4;font-size:14px}}
 </style>
 </head>
 <body>
@@ -747,7 +774,6 @@ body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:cal
       <div class="showcase">
         <div class="intro">
           <div class="identity">
-            <img class="photo" src="assets/images/profile.jpg" alt="Jiayi Xu" width="640" height="1058">
             <div>
               <h1>Jiayi Xu <span lang="ja">許 佳禕</span></h1>
               <p>Project Assistant Professor<br>RCAST, The University of Tokyo</p>
@@ -1069,24 +1095,28 @@ body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:cal
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="block screen">
-      <h2>Contact</h2><div class="contact-grid">
-        <div>
-          <h3 class="sub">Email</h3>
-          <p><a href="mailto:xu.jiayi@star.rcast.u-tokyo.ac.jp">xu.jiayi@star.rcast.u-tokyo.ac.jp</a></p>
-        </div>
-        <div>
-          <h3 class="sub">Address</h3>
-          <p>Inami &amp; Monnai Lab<br>Research Center for Advanced Science and Technology<br>The University of Tokyo</p>
-        </div>
-      </div>
-        <p class="ids"><span>Research IDs</span>
+    <section id="contact" class="block screen" aria-label="Contact">
+ <div class="reach">
+ <div>
+ <p class="kicker">Contact</p>
+ <h2>Jiayi Xu <span lang="ja">許 佳禕</span></h2>
+ <p class="role">Project Assistant Professor<br>The University of Tokyo</p>
+ <a class="email" href="mailto:xu.jiayi@star.rcast.u-tokyo.ac.jp">xu.jiayi@star.rcast.u-tokyo.ac.jp ↗</a>
+ <div class="affiliation">
+ <div><h3 class="sub">Current lab</h3><a href="https://star.rcast.u-tokyo.ac.jp/en/" target="_blank" rel="noopener">Inami &amp; Monnai Lab ↗</a><br>RCAST, The University of Tokyo</div>
+ <div><h3 class="sub">Doctoral research</h3><a href="https://www.lelab.jp/en" target="_blank" rel="noopener">Life Engineering Lab ↗</a><br>Prof. Yoshihiro Kuroda<br>University of Tsukuba</div>
+ </div>
+ <div class="profiles"><a href="https://scholar.google.com/citations?user=hhRvwysAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+ <a href="https://www.linkedin.com/in/jiayi-xu-b25979446/" target="_blank" rel="noopener">LinkedIn</a>
           <a href="https://orcid.org/0000-0002-3675-5902" target="_blank" rel="noopener">ORCID</a>
           <a href="https://researchmap.jp/jiayi-xu/" target="_blank" rel="noopener">researchmap</a>
           <a href="https://nrid.nii.ac.jp/en/nrid/1000020996433/" target="_blank" rel="noopener">KAKEN</a>
           <a href="https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202101010961986566" target="_blank" rel="noopener">J-GLOBAL</a>
-        </p>
-      <footer class="footer">© 2026 Jiayi Xu · Tokyo <a href="#projects">Back to top ↑</a></footer>
+        </div>
+ </div>
+ <img class="portrait" src="assets/images/profile.jpg" loading="lazy" alt="Jiayi Xu">
+ </div>
+ <footer class="footer">© 2026 Jiayi Xu · Tokyo <a href="#projects">Back to top ↑</a></footer>
     </section>
   </main>
 
