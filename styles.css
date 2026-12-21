@@ -518,3 +518,55 @@ h1 span{font-weight:500;font-size:.65em;letter-spacing:.06em;color:var(--muted);
  .possibilities figure{gap:3px}
  #vision .research-end{margin-top:8px;padding-top:6px}
 }
+
+/* Research profile and reading flow */
+html{scroll-snap-type:none}
+body::before{opacity:.18}
+body .screen{scroll-snap-align:none}
+#projects,#research,#vision,#contact{min-height:auto;padding-block:clamp(36px,5vw,72px)}
+#projects .intro h2{font-size:clamp(35px,3.8vw,54px);line-height:1.05;margin:20px 0 14px}
+#projects .photo,#projects .thumb{box-shadow:none;border-radius:9px}
+#projects .leadership{font-size:15px;line-height:1.65;margin:17px 0 0;color:var(--muted)}
+.leadership a,.archive-links a{color:var(--accent);font-weight:600;text-underline-offset:3px}
+.leadership a:hover,.archive-links a:hover{text-decoration:underline}
+#projects .films{margin-top:28px}
+#projects .strip{display:flex;flex-wrap:wrap;gap:7px 20px;overflow:visible;min-height:0}
+#projects .strip button{flex:none;width:auto;max-width:none;margin:0;padding:5px 0;font-size:14px;border:0;box-shadow:none;background:none;border-radius:0;color:var(--muted)}
+#projects .strip button[aria-pressed=true]{color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+#projects .strip video{display:none}
+#projects .strip button:hover{color:var(--accent)}
+#projects .motion{display:none}
+#projects .stage .project-body{flex-wrap:wrap;gap:6px 16px}
+#projects .stage .project-body p:not(.project-venue):not(.project-links){display:block;width:100%;margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+.archive-links{margin:0 0 12px;font-size:15px}
+@media(min-width:960px){#projects .showcase{grid-template-columns:1fr 1.1fr;gap:6vw}}
+@media(max-width:700px){#projects .stage .project-venue{text-align:left}#projects .strip{gap:6px 14px}#projects .intro h2 span{display:inline}#projects .showcase{gap:25px}}
+
+/* Research and teaching */
+body::before{display:none}
+body .screen.smd-section{min-height:0;padding-block:clamp(42px,5vw,74px)}
+.smd-section h2{font-size:clamp(28px,3vw,42px);line-height:1.14;letter-spacing:-.035em;margin:0 0 32px}
+.smd-pair,.smd-hero{display:grid;grid-template-columns:1fr 1fr;gap:38px 6%}
+.smd-pair h3,.essay h3{font-size:21px;line-height:1.25;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.smd-pair p,.essay p{font-size:17px;line-height:1.65;color:var(--muted);margin:0 0 15px}
+.smd-pair a,.essay a,.essay .kicker{color:var(--link);font-weight:600}
+.smd-pair a:hover,.essay a:hover{text-decoration:underline}
+#projects .intro .thesis strong{display:block;color:var(--ink);margin-bottom:8px}
+#research .threads .question{font-size:18px;line-height:1.32;min-height:0}
+#research .thread p:last-child{line-height:1.52;font-size:15px}
+#research .thread video{border-radius:6px;box-shadow:none}
+.essay{max-width:1040px;margin:auto;padding:28px 0 72px}
+.essay nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:15px}
+.essay h1{font-size:clamp(40px,5vw,66px);line-height:1.06;letter-spacing:-.055em;margin:24px 0}
+.essay section,.essay header{padding:56px 0;border-bottom:1px solid var(--line)}
+.essay h2{max-width:820px;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1.1;margin:10px 0 24px}
+.essay .smd-hero{align-items:center;grid-template-columns:1.2fr 1fr;gap:4%}
+.essay img{width:100%;height:auto;border-radius:6px}
+.essay header p,.essay section>p{max-width:740px;font-size:19px}
+.essay .smd-pair{margin-top:36px}
+.essay .smd-pair img{width:123px;float:right;margin:0 0 12px 16px}
+.essay .rq{max-width:810px;margin:38px 0 26px;font-size:clamp(23px,2.7vw,34px);letter-spacing:-.03em;line-height:1.22;color:var(--ink);font-weight:650}
+.essay ol{list-style:decimal;padding-left:24px;max-width:800px;line-height:1.65;font-size:18px}
+.essay li{padding:6px 0 6px 8px}
+.essay li::marker{color:var(--link);font-weight:bold}
+@media(max-width:780px){.smd-pair,.essay .smd-hero{grid-template-columns:1fr;gap:24px}.essay header,.essay section{padding:36px 0}.essay .smd-pair img{width:94px}.essay header p,.essay section>p{font-size:17px}}

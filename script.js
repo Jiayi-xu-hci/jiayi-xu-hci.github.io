@@ -9,7 +9,7 @@ function button(text, fn) {
   return b;
 }
 
-// All films stay on the homepage. Only the selected preview plays continuously.
+// All films stay on the homepage. Visitors start playback explicitly.
 const projects = all('.project');
 const strip = one('.strip');
 const auto = matchMedia('(prefers-reduced-motion: no-preference)');
@@ -17,7 +17,7 @@ const motion = one('.motion');
 const dialog = one('#player');
 const player = one('video', dialog);
 const bio = one('#bio-panel');
-let inView = true, paused = !auto.matches, current = 0;
+let inView = true, paused = true, current = 0;
 function updatePreview() {
   const clip = one('video', projects[current]);
   if (paused || !inView || document.hidden) all('.strip video').forEach(v => v.pause());
@@ -79,9 +79,9 @@ projects.forEach((card,i) => {
     player.play().catch(() => {});
   });
 });
-choose(0);
+choose(2);
 motion.addEventListener('click', () => { paused = !paused; updatePreview(); });
-auto.addEventListener('change', () => { paused = !auto.matches; updatePreview(); });
+auto.addEventListener('change', () => { paused = true; updatePreview(); });
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;
   updatePreview();
@@ -199,6 +199,10 @@ function chooseCV(index) {
 }
 cv.forEach((part,i)=>cvNav.append(button(one('h3',part).textContent,()=>chooseCV(i))));
 chooseCV(0);
+all('[data-cv]').forEach(link=>link.addEventListener('click',()=>{
+  const idx = cv.findIndex(part => one('h3',part).textContent.startsWith(link.dataset.cv));
+  if(idx>=0) chooseCV(idx);
+}));
 
 // Existing publication records, browsable by year or type. Patents remain separate.
 const types={journal:'Journal',conference:'Conference',demo:'Demo',domestic:'Domestic (JP)',article:'Article'};
