@@ -658,6 +658,29 @@ body main #research.screen{padding:30px 0}
 #research .rq p{font-size:15px}
 @media(min-width:781px) and (max-width:1050px){.nav-links{gap:11px}.nav-links a{font-size:12px}}
 @media(max-width:780px){.scenes img{height:clamp(60px,19vw,100px)}#research .rq p{font-size:14px}.scenes figcaption{font-size:clamp(11px,3vw,13px)}}
+
+
+body main #research.screen{width:min(100%,1040px);margin-inline:auto;padding:clamp(32px,4vw,54px) 0;min-height:0}
+#research h2{margin:0 0 18px;font-size:clamp(28px,3vw,38px)}
+.questions{display:grid;grid-template-columns:23% 1fr;margin:0;border-bottom:1px solid var(--line)}
+.questions dt,.questions dd{margin:0;padding:15px 0;border-top:1px solid var(--line);line-height:1.5;font-size:clamp(16px,1.35vw,19px)}
+.questions dt{font-weight:600;color:var(--link)}
+.questions dd{color:var(--ink)}
+.participation{margin-top:30px}
+.participation .kicker{margin:0 0 8px;color:var(--link);font-size:12px}
+.participation h3{font-size:clamp(22px,2.1vw,29px);letter-spacing:-.032em;line-height:1.22;margin:0;text-wrap:balance}
+.participation p:last-child{color:var(--muted);font-size:16px;margin:7px 0 0;line-height:1.45}
+@media(max-width:680px){.questions{display:block}.questions dt{padding:12px 0 2px}.questions dd{border:0;padding:0 0 12px;font-size:15px}.participation{margin-top:23px}.participation p:last-child{font-size:15px}}
+#research .body-medium{display:block;width:100%;height:auto;border-radius:10px}
+#research .questions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px 3%;padding:20px 0 24px}
+#research .questions dt,#research .questions dd{margin:0;padding:0;border:0}
+#research .questions dt{grid-row:1;font-size:18px}
+#research .questions dd{font-size:15px;line-height:1.45;text-wrap:pretty}
+#research .participation{margin-top:22px}
+@media(max-width:760px){#research .questions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;padding:15px 0 20px}#research .questions dt:nth-of-type(n+3){grid-row:3;margin-top:12px}#research .questions dd{font-size:14px}#research .questions dt{font-size:16px}}
+#research h2{margin-bottom:12px}
+#research .vision-intro{font-size:clamp(17px,1.55vw,21px);line-height:1.5;font-weight:450;color:var(--ink);max-width:86ch;text-wrap:balance;margin:0 0 22px}
+@media(max-width:680px){#research .vision-intro{text-wrap:pretty;font-size:16px;margin-bottom:18px}}
 </style>
 </head>
 <body>
@@ -776,7 +799,22 @@ body main #research.screen{padding:30px 0}
 
     <!-- Publications -->
 
-    <section id="research" class="screen block"><div class="rhead"><h2>Research Vision</h2></div><div class="axes"><article class="axis"><div class="rq"><small>01</small><h3>Sensation</h3><p>How can we shape touch across space and time?</p></div><div class="scenes"><figure><img data-caption="Moving warmth" loading="lazy" decoding="async" src="vision-warmth.webp" width="498" height="376" alt="Warmth travels around the ear as a sound moves."><figcaption>Moving warmth</figcaption></figure><figure><img data-caption="Cooling in motion" loading="lazy" decoding="async" src="vision-cooling.webp" width="582" height="379" alt="A cool breeze sweeps across the face."><figcaption>Cooling in motion</figcaption></figure><figure><img data-caption="Touch at a distance" loading="lazy" decoding="async" src="vision-touch.webp" width="661" height="354" alt="A wearable conveys the feeling of a squeeze."><figcaption>Touch at a distance</figcaption></figure></div></article><article class="axis"><div class="rq"><small>02</small><h3>Perception</h3><p>How can one sense change how we experience another?</p></div><div class="scenes"><figure><img data-caption="Music through touch" loading="lazy" decoding="async" src="assets/images/vision/music.webp" width="494" height="314" alt="A wristband pulses to the beat of a song."><figcaption>Music through touch</figcaption></figure><figure><img data-caption="Sound and texture" loading="lazy" decoding="async" src="assets/images/vision/texture.webp" width="461" height="318" alt="The sound of a bite could change how crisp it feels."><figcaption>Sound and texture</figcaption></figure><figure><img data-caption="Closeness at a distance" loading="lazy" decoding="async" src="assets/images/vision/presence.webp" width="525" height="310" alt="Two people on a call share a sense of being close."><figcaption>Closeness at a distance</figcaption></figure></div></article><article class="axis"><div class="rq"><small>03</small><h3>State</h3><p>What can bodily signals tell us about our attention?</p></div><div class="scenes"><figure><img data-caption="Readiness to respond" loading="lazy" decoding="async" src="assets/images/vision/attention.webp" width="495" height="323" alt="A person working at a laptop decides when to join a task involving AI agents."><figcaption>Readiness to respond</figcaption></figure><figure><img data-caption="A changing pulse" loading="lazy" decoding="async" src="assets/images/vision/pulse.webp" width="481" height="321" alt="A person notices a change in their heartbeat."><figcaption>A changing pulse</figcaption></figure><figure><img data-caption="Walking rhythm" loading="lazy" decoding="async" src="assets/images/vision/pace.webp" width="491" height="318" alt="A trail of footsteps reveals a change in stride."><figcaption>Walking rhythm</figcaption></figure></div></article><article class="axis"><div class="rq"><small>04</small><h3>Action</h3><p>How can movement make control more intuitive?</p></div><div class="scenes"><figure><img data-caption="Exploring remotely" loading="lazy" decoding="async" src="assets/images/vision/distance.webp" width="494" height="313" alt="Turning the head changes the view of a distant landscape."><figcaption>Exploring remotely</figcaption></figure><figure><img data-caption="An extra arm" loading="lazy" decoding="async" src="assets/images/vision/reach.webp" width="448" height="321" alt="A wearable arm aims a lamp while both hands work."><figcaption>An extra arm</figcaption></figure><figure><img data-caption="Learning a turn" loading="lazy" decoding="async" src="assets/images/vision/skill.webp" width="505" height="317" alt="A snowboarder shifts their weight to learn a new turn."><figcaption>Learning a turn</figcaption></figure></div></article></div><article class="agents"><img src="paper-cranes.png" alt="A researcher redirects one orange paper crane while two others continue their tasks."><div><p class="kicker">Human–Agent Interaction</p><h3>Scaling Human Participation in an Age of Autonomous AI</h3><em>Augmenting Human Capabilities while Preserving Human Agency</em></div></article></section><section id="publications" class="block screen">
+    <section id="research" class="screen block">
+<h2>Research Vision</h2>
+<p class="vision-intro">I envision the human body as a medium for expanding what we can sense, perceive, and do, and how we participate in an increasingly autonomous world.</p>
+<img class="body-medium" alt="Warmth at the palm, sound at the ear and a pulse across the chest converge as a researcher steers one of three paper cranes." src="body-as-medium.png"><dl class="questions">
+<dt>Sensation</dt><dd>How can we shape touch across space and time?</dd>
+<dt>Perception</dt><dd>How can one sense reshape another?</dd>
+<dt>State</dt><dd>What can bodily signals tell us about shifts in attention?</dd>
+<dt>Action</dt><dd>How can movement help us control devices and learn new skills?</dd>
+</dl>
+<article class="participation">
+<p class="kicker">Human–Agent Interaction</p>
+<h3>Scaling Human Participation in an Age of Autonomous AI</h3>
+<p><em>Augmenting Human Capabilities while Preserving Human Agency</em></p>
+</article>
+</section>
+<section id="publications" class="block screen">
       <h2>Publications</h2>
       <div class="pub-controls">
         <div class="seg" role="group" aria-label="Group publications">
@@ -1445,5 +1483,4 @@ document.fonts.ready.then(resize);
   dlg.addEventListener('close', function () { if (opener) opener.focus(); });
 })();
 </script>
-</body>
-</html>
+</body></html>
