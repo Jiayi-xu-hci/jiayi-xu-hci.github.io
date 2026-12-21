@@ -681,6 +681,56 @@ body main #research.screen{width:min(100%,1040px);margin-inline:auto;padding:cla
 #research h2{margin-bottom:12px}
 #research .vision-intro{font-size:clamp(17px,1.55vw,21px);line-height:1.5;font-weight:450;color:var(--ink);max-width:86ch;text-wrap:balance;margin:0 0 22px}
 @media(max-width:680px){#research .vision-intro{text-wrap:pretty;font-size:16px;margin-bottom:18px}}
+
+html{scroll-snap-type:y mandatory;scroll-padding-top:var(--head)}
+body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:calc(100dvh - var(--head));padding-block:clamp(12px,2.4dvh,32px);scroll-snap-align:start;scroll-snap-stop:always;scroll-margin:0;justify-content:center}
+#research .body-medium{align-self:center;object-fit:contain;aspect-ratio:2041/770;max-width:var(--art-limit,100%)}
+#projects .stage{max-width:var(--stage-limit,100%);width:100%;justify-self:center;align-self:center}
+#projects .strip video{max-height:12dvh}
+#projects .films{margin-top:clamp(10px,2dvh,22px)}
+@media(max-height:820px){
+ #research h2{font-size:clamp(26px,4dvh,33px);margin-bottom:8px}
+ #research .vision-intro{font-size:16px;margin-bottom:12px;line-height:1.4}
+ #research .questions{padding-block:12px;row-gap:3px}
+ #research .questions dd{font-size:14px;line-height:1.35}
+ #research .participation{margin-top:12px}
+ #research .participation h3{font-size:clamp(20px,3dvh,25px)}
+ #research .participation p{margin-block:4px;font-size:14px}
+ #projects .reel-heading{margin-bottom:9px;padding-top:9px}
+}
+@media(max-width:760px){
+ #projects .showcase{gap:14px}
+ #projects .intro h2{margin:12px 0 8px}
+ #projects .photo{width:52px;height:64px}
+ #projects .strip button{flex-basis:clamp(100px,30vw,136px)}
+ #research .questions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #research .questions dt{font-size:16px}
+ #research .questions dd{font-size:14px}
+ #research .vision-intro{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce),(max-height:490px){html{scroll-snap-type:y proximity}}
+@media(min-width:761px){
+ #news .news li{padding-block:clamp(10px,1.48dvh,19px)}
+ #news .news time{color:var(--muted)}
+}
+
+#cv .cv-part h3{display:block;color:var(--link);font-size:17px;line-height:1.35;padding:14px 0 8px;margin:0}
+#cv .cv-part{padding:0;margin:0}
+#cv .cv-nav{margin-bottom:4px}
+#cv .cv-list li{padding-block:clamp(7px,1.1dvh,14px)}
+#cv .cv-list time{color:var(--muted)}
+#cv .cv-list.compact li{padding-block:7px}
+@media(min-width:761px) and (max-height:810px){
+ #cv .cv-list:not(.compact) b,#cv .cv-list:not(.compact) div>span{display:inline}
+ #cv .cv-list:not(.compact) div>span:before{content:' · '}
+ #cv .cv-list li{padding-block:7px;font-size:15px}
+}
+@media(max-width:760px){
+ #cv .cv-nav{flex-wrap:wrap;gap:5px;padding:0}
+ #cv .cv-nav button{font-size:12px;padding:6px 9px}
+ #cv .cv-part h3{font-size:15px;padding:9px 0 6px}
+ #cv .cv-list li{padding:6px 0}
+}
 </style>
 </head>
 <body>
@@ -1099,7 +1149,7 @@ function choose(i) {
 projects.forEach((card,i) => {
   const preview = one('.thumb video', card);
   const name = one('h3', card).textContent;
-  const item = button(name, () => choose(i));
+  const item = button(name, () => {choose(i);fitChapters()});
   const tile = preview.cloneNode(false);
   tile.removeAttribute('data-full');
   tile.setAttribute('aria-hidden', 'true');
@@ -1223,7 +1273,7 @@ function pager(section, initial) {
     pages=[[]];
     let used=0;
     heights.forEach((h,i)=>{
-      if (container.id==="news" ? pages[pages.length-1].length===5 : container.id==="cv" ? false : used && used+h > room) {pages.push([]);used=0;}
+      if (used && used+h > room) {pages.push([]);used=0;}
       pages[pages.length-1].push(items[i]);
       used+=h;
     });
@@ -1235,23 +1285,58 @@ function pager(section, initial) {
 }
 pager('#news',all('#news li'));
 pager('#media',all('#media li'));
-const cv = all('.cv-part');
-const pageCV = pager('#cv');
-const cvNav = one('.cv-nav');
-function chooseCV(index) {
-  cv.forEach((part,i)=>{
-    part.hidden = i!==index;
-    cvNav.children[i].setAttribute('aria-pressed',i===index);
-  });
-  pageCV(all('li',cv[index]));
-}
-cv.forEach((part,i)=>cvNav.append(button(one('h3',part).textContent,()=>chooseCV(i))));
-chooseCV(0);
-all('[data-cv]').forEach(link=>link.addEventListener('click',()=>{
-  const idx = cv.findIndex(part => one('h3',part).textContent.startsWith(link.dataset.cv));
-  if(idx>=0) chooseCV(idx);
-}));
 
+const cv = all('.cv-part'),cvNav=one('.cv-nav'),cvBox=one('#cv');
+const groups=[['Appointments & Education',[0,1]],['Grants & Awards',[2,3]],['Service, Talks & Teaching',[4,5,6]]];
+let group=0,cvPage=0,cvPages=[],cvRows=[];
+const cvBar=document.createElement('div');
+cvBar.className='paging';
+const cvLabel=document.createElement('span');
+cvLabel.setAttribute('aria-live','polite');
+const cvPrev=button('← Previous',()=>showCV(cvPage-1));
+const cvNext=button('Next →',()=>showCV(cvPage+1));
+cvBar.append(cvPrev,cvLabel,cvNext);cvBox.append(cvBar);
+function paintCV(rows){
+ const showing=new Set(rows);
+ cv.forEach(part=>{
+   const entries=all('li',part);
+   entries.forEach(row=>row.hidden=!showing.has(row));
+   part.hidden=!entries.some(row=>showing.has(row));
+ });
+}
+function showCV(n){
+ cvPage=Math.max(0,Math.min(n,cvPages.length-1));
+ const rows=cvPages[cvPage];paintCV(rows);
+ cvBar.hidden=cvPages.length===1;
+ cvPrev.disabled=cvPage===0;cvNext.disabled=cvPage===cvPages.length-1;
+ const start=cvRows.indexOf(rows[0]);
+ cvLabel.textContent=(start+1)+'–'+(start+rows.length)+' of '+cvRows.length;
+}
+function layoutCV(reset=false){
+ const anchor=reset?null:cvPages[cvPage]?.[0];
+ cvRows=groups[group][1].flatMap(i=>all('li',cv[i]));
+ paintCV(cvRows);cvBar.hidden=true;
+ const height=parseFloat(getComputedStyle(cvBox).minHeight);
+ if(cvBox.getBoundingClientRect().height<=height+1){cvPages=[cvRows];showCV(0);return}
+ cvBar.hidden=false;
+ const space=height-(cvBox.getBoundingClientRect().height-one('.cv',cvBox).getBoundingClientRect().height)-2;
+ const sizes=cvRows.map(row=>row.getBoundingClientRect().height);
+ const heads=cvRows.map(row=>one('h3',row.closest('.cv-part')).getBoundingClientRect().height);
+ cvPages=[];let page=[],used=0;
+ cvRows.forEach((row,i)=>{
+  let add=sizes[i]+(!page.length||row.parentElement!==page[page.length-1].parentElement?heads[i]:0);
+  if(page.length && used+add>space){cvPages.push(page);page=[];used=0;add=sizes[i]+heads[i]}
+  page.push(row);used+=add;
+ });
+ cvPages.push(page);
+ showCV(anchor?cvPages.findIndex(p=>p.includes(anchor)):0);
+}
+function chooseCV(i){
+ group=i;Array.from(cvNav.children).forEach((btn,k)=>btn.setAttribute('aria-pressed',k===i));
+ layoutCV(true);
+}
+groups.forEach(([title],i)=>cvNav.append(button(title,()=>chooseCV(i))));
+chooseCV(0);refresh.push(()=>layoutCV());
 // Existing publication records, browsable by year or type. Patents remain separate.
 const types={journal:'Journal',conference:'Conference',demo:'Demo',domestic:'Domestic (JP)',article:'Article'};
 const pubs=all('#pubList .pub');
@@ -1302,6 +1387,29 @@ function resize() {
 }
 window.addEventListener('resize',resize);
 document.fonts.ready.then(resize);
+function fitChapters(){
+ const vision=one('#research'), cover=one('#projects'), art=one('.body-medium',vision);
+ function available(section){
+   const style=getComputedStyle(section);
+   return parseFloat(style.minHeight)-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+ }
+ function outer(el){
+   const style=getComputedStyle(el);
+   return el.getBoundingClientRect().height+parseFloat(style.marginTop)+parseFloat(style.marginBottom);
+ }
+ const textHeight=Array.from(vision.children).filter(x=>x!==art).reduce((sum,x)=>sum+outer(x),0);
+ vision.style.setProperty('--art-limit', Math.floor(Math.max(112,available(vision)-textHeight-2)*2041/770)+'px');
+ const show=one('.showcase'), stage=one('.stage'), active=one('.project:not([hidden])');
+ const stacked=getComputedStyle(show).flexDirection==='column' && getComputedStyle(show).display==='flex';
+ const extra=stacked ? outer(one('.intro'))+parseFloat(getComputedStyle(show).rowGap) : 0;
+ const space=available(cover)-outer(one('.films'))-extra-outer(one('.project-body',active))-3;
+ cover.style.setProperty('--stage-limit',Math.floor(Math.max(135,space)*16/9)+'px');
+}
+refresh.push(fitChapters);
+fitChapters();
+window.addEventListener('load',resize);
+new ResizeObserver(resize).observe(one('.films'));
+
 
 </script><script>/* Conference photo albums. To add a conference, append an entry to CONFS and put its images in assets/photos/. */
 (function () {
