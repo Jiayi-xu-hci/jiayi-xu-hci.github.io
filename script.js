@@ -58,7 +58,7 @@ projects.forEach((card,i) => {
   tile.muted = true;
   item.prepend(tile);
   item.addEventListener('mouseenter', () => {
-    if (i !== current && auto.matches && !paused && matchMedia('(hover:hover)').matches) {
+    if (auto.matches && !document.hidden && !dialog.open && !bio.open && matchMedia('(hover:hover)').matches) {
       tile.play().catch(() => {});
     }
   });
