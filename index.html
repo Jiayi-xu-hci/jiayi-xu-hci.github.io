@@ -754,11 +754,18 @@ body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:cal
 #contact .footer{font-size:12px}
 }
 #projects .identity{display:block;text-align:left}
-#contact .affiliation{display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:15px}
-#contact .affiliation > div:first-child{grid-column:1/-1}
-#contact .affiliation .sub{margin:0 0 5px;font-size:11px}
-#contact .affiliation a{font-size:16px}
-@media(max-width:680px){#contact .affiliation{grid-template-columns:1fr;gap:14px;line-height:1.4;font-size:14px}}
+#contact .affiliation{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;row-gap:0;font-size:15px;line-height:1.45}
+#contact .affiliation > div{display:grid;grid-row:span 4;grid-template-rows:subgrid;align-items:start;text-align:left}
+#contact .affiliation > div:first-child{grid-column:1/-1;margin-bottom:20px}
+#contact .affiliation .sub{margin:0 0 6px;font-size:11px;line-height:1.35}
+#contact .affiliation a{font-size:16px;line-height:1.35;margin-bottom:4px;justify-self:start;text-wrap:balance}
+#contact .affiliation span{display:block;text-wrap:pretty}
+#contact .affiliation span + span{margin-top:2px}
+@media(max-width:900px){
+ #contact .affiliation{grid-template-columns:1fr;row-gap:16px;font-size:14px}
+ #contact .affiliation > div,#contact .affiliation > div:first-child{display:block;grid-row:auto;margin:0}
+ #contact .affiliation a{display:block;width:fit-content;margin-bottom:3px}
+}
 </style>
 </head>
 <body>
@@ -1104,9 +1111,9 @@ body main#top>section.screen{min-height:calc(100vh - var(--head));min-height:cal
  <p class="role">Project Assistant Professor<br>The University of Tokyo</p>
  <a class="email" href="mailto:xu.jiayi@star.rcast.u-tokyo.ac.jp">xu.jiayi@star.rcast.u-tokyo.ac.jp ↗</a>
  <div class="affiliation">
- <div><h3 class="sub">Current lab</h3><a href="https://star.rcast.u-tokyo.ac.jp/en/" target="_blank" rel="noopener">Inami &amp; Monnai Lab ↗</a><br>Prof. Masahiko Inami &amp; Assoc. Prof. Yasuaki Monnai<br>RCAST, The University of Tokyo</div>
- <div><h3 class="sub">Postdoctoral research</h3><a href="https://sites.google.com/ms.esys.tsukuba.ac.jp/www/home" target="_blank" rel="noopener">Manipulation System Lab (Aiyama Lab) ↗</a><br>Prof. Yasumichi Aiyama<br>University of Tsukuba</div>
- <div><h3 class="sub">Doctoral research</h3><a href="https://www.lelab.jp/en" target="_blank" rel="noopener">Life Engineering Lab ↗</a><br>Prof. Yoshihiro Kuroda<br>University of Tsukuba</div>
+ <div><h3 class="sub">Current lab</h3><a href="https://star.rcast.u-tokyo.ac.jp/en/" target="_blank" rel="noopener">Information Somatics Lab ↗</a><span>Prof. Masahiko Inami &amp; Assoc. Prof. Yasuaki Monnai</span><span>RCAST, The University of Tokyo</span></div>
+ <div><h3 class="sub">Postdoctoral research</h3><a href="https://sites.google.com/ms.esys.tsukuba.ac.jp/www/home" target="_blank" rel="noopener">Manipulation System Lab ↗</a><span>Prof. Yasumichi Aiyama</span><span>University of Tsukuba</span></div>
+ <div><h3 class="sub">Doctoral research</h3><a href="https://www.lelab.jp/en" target="_blank" rel="noopener">Life Engineering Lab ↗</a><span>Prof. Yoshihiro Kuroda</span><span>University of Tsukuba</span></div>
  </div>
  <div class="profiles"><a href="https://scholar.google.com/citations?user=hhRvwysAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
  <a href="https://www.linkedin.com/in/jiayi-xu-b25979446/" target="_blank" rel="noopener">LinkedIn</a>
